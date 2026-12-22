@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>POKMANSOFTWARE</title>
+    <!---->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/pokman_styles.css">
+</head>
+
+<body>
+    <h1 class="header">POKMANSOFTWARE deck builder</h1>
+    <div class="container" style="margin:0">
+    <div>
+
+        <h2>Current deck:</h2>
+        
+        <div id="deckGrid" class="cardGrid">Nothing here...</div>
+        <div id="deckCardCount">cards: 0</div>
+
+        <button type="button" class="btn btn-success" id="downloadpkDeck">Download pokman-ready deck</button>
+        <br>
+        <input type="text" placeholder="Deck name" id="deckNamebox" onchange="updateDeckCardDataName()">
+        <br>
+        <input type="text" placeholder="Search for a pokmon" id="searchbox">
+        <br>
+
+        
+
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#importDeckModal">Or import deck</button>
+        
+        
+
+        <div class="modal fade" id="importDeckModal" tabindex="-1" aria-labelledby="importDeckModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="importDeckModalLabel">Import pokemoncard.io deck</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>Paste it:</p>
+
+                        <textarea id="deckImportText" class="form-control" rows="12"></textarea>
+
+                        
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Close
+                        </button>
+                        <button type="button" class="btn btn-primary" id="addpkDeck">
+                            Add deck
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div id="pokmanGrid" class="cardGrid"></div>
+    </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="./js/pokman.js"></script>
+</body>
+</html>

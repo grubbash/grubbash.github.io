@@ -1,0 +1,100 @@
+body {
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:aliceblue;
+    background-color: darkslateblue;
+}
+
+.header {
+    
+    width: 100%;
+    padding:3% 0;
+    max-width: 100%;
+    margin: 0;
+    text-align: center;
+    background: #ECB602;
+    color:white;
+  
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    padding: 2%;
+    margin: 0 auto;
+}
+
+.container div {
+    margin: 0;
+}
+
+
+#pokmanGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 15px;
+    max-width: 100%;
+}
+
+#pokmanGrid .cardImg {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+#deckGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(85px, 110px));
+    gap: 10px;
+    padding: 10px;
+    max-width: 900px;
+}
+
+#deckGrid .deck-card {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+}
+
+#deckGrid .cardImg {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+#pokmanGrid .cardImg:hover,
+#deckGrid .deck-card:hover {
+    transform: scale(1.05);
+}
+
+.deck-card-count {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: darkslateblue;
+    color: white;
+    border: 1px solid white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.deck-card-name {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
