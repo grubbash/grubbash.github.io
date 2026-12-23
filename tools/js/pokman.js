@@ -49,7 +49,7 @@ async function convertToJpg(blob) {
 
 
 function formatPokemonName(name) {
-    return name.replace(/-(GX|EX|ex|BREAK)\b/gi, ' $1'); //pokemoncard.io uses -EX, -GX, tcgdex uses EX, GX
+    return name.replace(/-(GX|EX|ex|BREAK)\b/gi, ' $1').replace("&#039;","'").replace("◇", "Prism").replace("é","e").replace("(","").replace(")",'').replace("’","'"); //pokemoncard.io uses -EX, -GX, tcgdex uses EX, GX
 }
 
 async function attemptPKdown(bodyText) {
@@ -116,6 +116,7 @@ function updateDeckCardDataName() {
 }
 
 function newDeckCard(name, url) {
+    name=formatPokemonName(name);
     if (DECK_CARD_DATA["cards"][name] == undefined || DECK_CARD_DATA["cards"][name] == null) {
         DECK_CARD_DATA["cards"][name] = 1;
         DECK_IMAGE_LIST[name] = url;
@@ -128,6 +129,7 @@ function newDeckCard(name, url) {
 }
 
 async function removeDeckCard(name) {
+    name=formatPokemonName(name);
     if (DECK_CARD_DATA["cards"][name] != undefined || DECK_CARD_DATA["cards"][name] != null) {
         if (DECK_CARD_DATA["cards"][name] === 1) {
             delete DECK_CARD_DATA["cards"][name]
